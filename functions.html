@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Functions in C++</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f9fafc;
+            padding: 20px;
+            margin: 0;
+        }
+
+```
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+    }
+
+    h2 {
+        color: #34495e;
+        margin-top: 30px;
+    }
+
+    pre {
+        background: #f4f6f8;
+        color: #2d3436;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #dcdde1;
+        overflow-x: auto;
+    }
+
+    code {
+        font-family: Consolas, monospace;
+    }
+
+    p {
+        background: #ffffff;
+        padding: 10px 15px;
+        border-left: 4px solid #3498db;
+        border-radius: 5px;
+        color: #2c3e50;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<h1>C++ Functions Programs</h1>
+
+<h2>1. Smallest of Three Numbers</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int smallest(int a, int b, int c) {
+if(a <= b && a <= c)
+return a;
+else if(b <= a && b <= c)
+return b;
+else
+return c;
+}
+
+int main() {
+cout << "Smallest: " << smallest(10, 5, 8);
+return 0;
+} </code></pre>
+
+<p><b>Output:</b><br>Smallest: 5</p>
+
+<h2>2. Average of Three Numbers</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+float average(int a, int b, int c) {
+return (a + b + c) / 3.0;
+}
+
+int main() {
+cout << "Average: " << average(10, 20, 30);
+return 0;
+} </code></pre>
+
+<p><b>Output:</b><br>Average: 20</p>
+
+<h2>3. Middle Character of a String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+void middleChar(string str) {
+int len = str.length();
+if(len % 2 == 0)
+cout << str[len/2 - 1] << str[len/2];
+else
+cout << str[len/2];
+}
+
+int main() {
+cout << "Middle Character: ";
+middleChar("hello");
+return 0;
+} </code></pre>
+
+<p><b>Output:</b><br>Middle Character: l</p>
+
+<h2>4. Twin Prime Numbers less than 100</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+bool isPrime(int n) {
+if(n < 2) return false;
+for(int i = 2; i <= n/2; i++) {
+if(n % i == 0)
+return false;
+}
+return true;
+}
+
+void twinPrimes() {
+for(int i = 2; i < 100; i++) {
+if(isPrime(i) && isPrime(i+2)) {
+cout << "(" << i << "," << i+2 << ") ";
+}
+}
+}
+
+int main() {
+cout << "Twin Primes: ";
+twinPrimes();
+return 0;
+} </code></pre>
+
+<p><b>Output:</b><br>
+Twin Primes: (3,5) (5,7) (11,13) (17,19) (29,31) (41,43) (59,61) (71,73)
+</p>
+
+<h2>5. Count Digits Equal to 2</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int countTwos(int num) {
+int count = 0;
+while(num > 0) {
+if(num % 10 == 2)
+count++;
+num /= 10;
+}
+return count;
+}
+
+int main() {
+cout << "Count of 2s: " << countTwos(122325);
+return 0;
+} </code></pre>
+
+<p><b>Output:</b><br>Count of 2s: 3</p>
+
+<h2>6. Check Consecutive Numbers</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+bool areConsecutive(int a, int b, int c) {
+if((b == a+1 && c == b+1) ||
+(b == a-1 && c == b-1))
+return true;
+return false;
+}
+
+int main() {
+if(areConsecutive(3,4,5))
+cout << "True";
+else
+cout << "False";
+return 0;
+} </code></pre>
+
+<p><b>Output:</b><br>True</p>
+
+<h2>7. Check All Vowels in String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+bool allVowels(string str) {
+for(char ch : str) {
+ch = tolower(ch);
+if(!(ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u'))
+return false;
+}
+return true;
+}
+
+int main() {
+if(allVowels("aeiou"))
+cout << "True";
+else
+cout << "False";
+return 0;
+} </code></pre>
+
+<p><b>Output:</b><br>True</p>
+
+</body>
+</html>

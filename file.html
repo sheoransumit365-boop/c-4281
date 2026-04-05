@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>File Handling Programs</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f9fafc;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 30px;
+}
+
+pre {
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dcdde1;
+    overflow-x: auto;
+}
+
+p {
+    background: #ffffff;
+    padding: 10px;
+    border-left: 4px solid #3498db;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>File Handling Programs (C++)</h1>
+
+<h2>1. Create and Write File</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ofstream file("test.txt");
+file<<"Hello File";
+file.close();
+} </code></pre>
+
+<p><b>Output:</b> File created with content</p>
+
+<h2>2. Read File</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream file("test.txt");
+string line;
+while(getline(file,line))
+cout<<line;
+} </code></pre>
+
+<p><b>Output:</b> Hello File</p>
+
+<h2>3. Count Lines</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream file("test.txt");
+string line;
+int count=0;
+
+```
+while(getline(file,line))
+    count++;
+
+cout<<count;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 1</p>
+
+<h2>4. Count Words</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream file("test.txt");
+string word;
+int count=0;
+
+```
+while(file>>word)
+    count++;
+
+cout<<count;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 2</p>
+
+<h2>5. Copy File</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream src("test.txt");
+ofstream dest("copy.txt");
+string line;
+
+```
+while(getline(src,line))
+    dest<<line<<endl;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> File copied</p>
+
+<h2>6. Find & Replace</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream file("test.txt");
+string text,word;
+
+```
+while(file>>word){
+    if(word=="Hello") word="Hi";
+    text+=word+" ";
+}
+
+ofstream out("test.txt");
+out<<text;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Word replaced</p>
+
+<h2>7. Append File</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ofstream file("test.txt",ios::app);
+file<<" Appended";
+} </code></pre>
+
+<p><b>Output:</b> Data appended</p>
+
+<h2>8. Sort Lines</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main(){
+ifstream file("test.txt");
+vector<string> lines;
+string line;
+
+```
+while(getline(file,line))
+    lines.push_back(line);
+
+sort(lines.begin(),lines.end());
+
+for(string l:lines)
+    cout<<l<<endl;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Sorted lines</p>
+
+<h2>9. Merge Files</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream f1("a.txt"), f2("b.txt");
+ofstream out("merge.txt");
+string line;
+
+```
+while(getline(f1,line)) out<<line<<endl;
+while(getline(f2,line)) out<<line<<endl;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Files merged</p>
+
+<h2>10. Split File</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream file("test.txt");
+ofstream f1("part1.txt"), f2("part2.txt");
+string line;
+int i=0;
+
+```
+while(getline(file,line)){
+    if(i%2==0) f1<<line<<endl;
+    else f2<<line<<endl;
+    i++;
+}
+```
+
+} </code></pre>
+
+<p><b>Output:</b> File split</p>
+
+<h2>11. Search String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream file("test.txt");
+string line;
+int lineNo=1;
+
+```
+while(getline(file,line)){
+    if(line.find("Hello")!=string::npos)
+        cout<<"Found at line "<<lineNo<<endl;
+    lineNo++;
+}
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Found at line 1</p>
+
+<h2>12. Encrypt File</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream in("test.txt");
+ofstream out("enc.txt");
+char c;
+
+```
+while(in.get(c))
+    out.put(c+1);
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Encrypted file created</p>
+
+<h2>13. Decrypt File</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream in("enc.txt");
+ofstream out("dec.txt");
+char c;
+
+```
+while(in.get(c))
+    out.put(c-1);
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Decrypted file created</p>
+
+<h2>14. Read CSV</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream file("data.csv");
+string line;
+
+```
+while(getline(file,line))
+    cout<<line<<endl;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> CSV displayed</p>
+
+<h2>15. Average from File</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main(){
+ifstream file("nums.txt");
+int n,sum=0,count=0;
+
+```
+while(file>>n){
+    sum+=n;
+    count++;
+}
+
+cout<<"Average: "<<sum/count;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Average calculated</p>
+
+<h2>16. Student Binary File (Basic)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+struct Student{
+int roll;
+char name[20];
+};
+
+int main(){
+Student s={1,"Nitin"};
+ofstream file("data.dat",ios::binary);
+file.write((char*)&s,sizeof(s));
+file.close();
+
+```
+ifstream in("data.dat",ios::binary);
+Student s2;
+in.read((char*)&s2,sizeof(s2));
+
+cout<<s2.roll<<" "<<s2.name;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 1 Nitin</p>
+
+</body>
+</html>

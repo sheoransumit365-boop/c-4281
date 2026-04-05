@@ -1,0 +1,99 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #020617;
+    padding: 20px;
+    border-right: 1px solid #1e293b;
+}
+
+.sidebar h2 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.sidebar .intro {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #94a3b8;
+}
+
+/* NAV LINKS */
+.sidebar nav a {
+    display: block;
+    padding: 10px;
+    margin: 6px 0;
+    color: #e2e8f0;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background: #1e293b;
+    color: #38bdf8;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    padding: 40px;
+}
+
+.main h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.main p {
+    margin-bottom: 20px;
+    color: #94a3b8;
+}
+
+/* INFO BOX */
+.info-box {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.info-box ul {
+    margin-left: 20px;
+}
+
+/* HIGHLIGHT */
+.highlight {
+    background: #38bdf8;
+    color: black;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #020617;
+    border-top: 1px solid #1e293b;
+}

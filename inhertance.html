@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Inheritance Programs</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f9fafc;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 30px;
+}
+
+pre {
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dcdde1;
+}
+
+p {
+    background: #ffffff;
+    padding: 10px;
+    border-left: 4px solid #3498db;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Inheritance Programs (C++)</h1>
+
+<h2>1. Animal → Cat (makeSound)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+void makeSound(){
+cout<<"Animal sound";
+}
+};
+
+class Cat : public Animal {
+public:
+void makeSound(){
+cout<<"Meow";
+}
+};
+
+int main(){
+Cat c;
+c.makeSound();
+} </code></pre>
+
+<p><b>Output:</b> Meow</p>
+
+<h2>2. Vehicle → Car</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle {
+public:
+void drive(){
+cout<<"Driving vehicle";
+}
+};
+
+class Car : public Vehicle {
+public:
+void drive(){
+cout<<"Repairing a car";
+}
+};
+
+int main(){
+Car c;
+c.drive();
+} </code></pre>
+
+<p><b>Output:</b> Repairing a car</p>
+
+<h2>3. Shape → Rectangle (Area)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+virtual void getArea(){}
+};
+
+class Rectangle : public Shape {
+public:
+void getArea(){
+int l=5,b=4;
+cout<<"Area: "<<l*b;
+}
+};
+
+int main(){
+Rectangle r;
+r.getArea();
+} </code></pre>
+
+<p><b>Output:</b> Area: 20</p>
+
+<h2>4. Employee → HRManager</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Employee {
+public:
+void work(){
+cout<<"Employee working"<<endl;
+}
+void getSalary(){
+cout<<"Salary: 50000"<<endl;
+}
+};
+
+class HRManager : public Employee {
+public:
+void work(){
+cout<<"HR managing employees"<<endl;
+}
+void addEmployee(){
+cout<<"New employee added";
+}
+};
+
+int main(){
+HRManager h;
+h.work();
+h.addEmployee();
+} </code></pre>
+
+<p><b>Output:</b><br>HR managing employees<br>New employee added</p>
+
+<h2>5. BankAccount → SavingsAccount</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class BankAccount {
+protected:
+int balance=500;
+public:
+void deposit(int amt){
+balance+=amt;
+}
+void withdraw(int amt){
+balance-=amt;
+}
+};
+
+class SavingsAccount : public BankAccount {
+public:
+void withdraw(int amt){
+if(balance-amt<100)
+cout<<"Minimum balance required";
+else{
+balance-=amt;
+cout<<"Withdrawn";
+}
+}
+};
+
+int main(){
+SavingsAccount s;
+s.withdraw(450);
+} </code></pre>
+
+<p><b>Output:</b> Minimum balance required</p>
+
+<h2>6. Animal → Cheetah (move)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+void move(){
+cout<<"Animal moves";
+}
+};
+
+class Cheetah : public Animal {
+public:
+void move(){
+cout<<"Cheetah runs fast";
+}
+};
+
+int main(){
+Cheetah c;
+c.move();
+} </code></pre>
+
+<p><b>Output:</b> Cheetah runs fast</p>
+
+<h2>7. Person → Employee</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Person {
+public:
+string getFirstName(){ return "John"; }
+string getLastName(){ return "Doe"; }
+};
+
+class Employee : public Person {
+public:
+string getEmployeeId(){ return "E101"; }
+string getLastName(){ return "Doe (Manager)"; }
+};
+
+int main(){
+Employee e;
+cout<<e.getFirstName()<<" "<<e.getLastName()<<endl;
+cout<<"ID: "<<e.getEmployeeId();
+} </code></pre>
+
+<p><b>Output:</b><br>John Doe (Manager)<br>ID: E101</p>
+
+<h2>8. Shape → Circle</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+virtual void getArea(){}
+virtual void getPerimeter(){}
+};
+
+class Circle : public Shape {
+public:
+void getArea(){
+float r=3;
+cout<<"Area: "<<3.14*r*r<<endl;
+}
+void getPerimeter(){
+float r=3;
+cout<<"Perimeter: "<<2*3.14*r;
+}
+};
+
+int main(){
+Circle c;
+c.getArea();
+c.getPerimeter();
+} </code></pre>
+
+<p><b>Output:</b><br>Area: 28.26<br>Perimeter: 18.84</p>
+
+<h2>9. Vehicle Hierarchy</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle {
+public:
+string make="Toyota";
+void fuelEfficiency(){
+cout<<"Good efficiency"<<endl;
+}
+};
+
+class Car : public Vehicle {
+public:
+void speed(){ cout<<"Speed: 180km/h"<<endl; }
+};
+
+class Truck : public Vehicle {
+public:
+void load(){ cout<<"Heavy load"<<endl; }
+};
+
+class Motorcycle : public Vehicle {
+public:
+void type(){ cout<<"Two wheeler"<<endl; }
+};
+
+int main(){
+Car c; c.fuelEfficiency(); c.speed();
+} </code></pre>
+
+<p><b>Output:</b><br>Good efficiency<br>Speed: 180km/h</p>
+
+<h2>10. Employee Hierarchy</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Employee {
+public:
+string name="Nitin";
+int salary=50000;
+void bonus(){
+cout<<"Bonus: "<<salary*0.1<<endl;
+}
+};
+
+class Manager : public Employee {
+public:
+void report(){ cout<<"Manager report"<<endl; }
+};
+
+class Developer : public Employee {
+public:
+void code(){ cout<<"Writing code"<<endl; }
+};
+
+class Programmer : public Employee {
+public:
+void debug(){ cout<<"Debugging"<<endl; }
+};
+
+int main(){
+Developer d;
+d.bonus();
+d.code();
+} </code></pre>
+
+<p><b>Output:</b><br>Bonus: 5000<br>Writing code</p>
+
+</body>
+</html>

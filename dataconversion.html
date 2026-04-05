@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Conversion Programs</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f9fafc;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 30px;
+}
+
+pre {
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dcdde1;
+}
+
+p {
+    background: #ffffff;
+    padding: 10px;
+    border-left: 4px solid #3498db;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Data Conversion Programs (C++)</h1>
+
+<h2>1. String to int</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="123";
+int num=stoi(s);
+cout<<num;
+} </code></pre>
+
+<p><b>Output:</b> 123</p>
+
+<h2>2. int to String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+int n=123;
+string s=to_string(n);
+cout<<s;
+} </code></pre>
+
+<p><b>Output:</b> 123</p>
+
+<h2>3. String to long</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="123456";
+long n=stol(s);
+cout<<n;
+} </code></pre>
+
+<p><b>Output:</b> 123456</p>
+
+<h2>4. long to String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+long n=123456;
+string s=to_string(n);
+cout<<s;
+} </code></pre>
+
+<p><b>Output:</b> 123456</p>
+
+<h2>5. String to float</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="12.5";
+float f=stof(s);
+cout<<f;
+} </code></pre>
+
+<p><b>Output:</b> 12.5</p>
+
+<h2>6. float to String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+float f=12.5;
+string s=to_string(f);
+cout<<s;
+} </code></pre>
+
+<p><b>Output:</b> 12.500000</p>
+
+<h2>7. String to double</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="123.456";
+double d=stod(s);
+cout<<d;
+} </code></pre>
+
+<p><b>Output:</b> 123.456</p>
+
+<h2>8. double to String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+double d=123.456;
+string s=to_string(d);
+cout<<s;
+} </code></pre>
+
+<p><b>Output:</b> 123.456000</p>
+
+<h2>9. char to int</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+char c='5';
+int n=c-'0';
+cout<<n;
+} </code></pre>
+
+<p><b>Output:</b> 5</p>
+
+<h2>10. int to char</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+int n=5;
+char c=n+'0';
+cout<<c;
+} </code></pre>
+
+<p><b>Output:</b> 5</p>
+
+<h2>11. Binary to Decimal</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main(){
+int n=1010, dec=0, i=0;
+
+```
+while(n>0){
+    int d=n%10;
+    dec+=d*pow(2,i);
+    n/=10;
+    i++;
+}
+
+cout<<dec;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 10</p>
+
+<h2>12. Decimal to Binary</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+int n=10, bin[32], i=0;
+
+```
+while(n>0){
+    bin[i]=n%2;
+    n/=2;
+    i++;
+}
+
+for(int j=i-1;j>=0;j--)
+    cout<<bin[j];
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 1010</p>
+
+<h2>13. Hex to Decimal</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main(){
+string hex="1A";
+int len=hex.length(), dec=0;
+
+```
+for(int i=0;i<len;i++){
+    char c=hex[len-i-1];
+    if(isdigit(c))
+        dec+= (c-'0')*pow(16,i);
+    else
+        dec+= (toupper(c)-'A'+10)*pow(16,i);
+}
+
+cout<<dec;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 26</p>
+
+<h2>14. Decimal to Hex</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+int n=26;
+string hex="";
+
+```
+while(n>0){
+    int r=n%16;
+    if(r<10) hex=char(r+'0')+hex;
+    else hex=char(r-10+'A')+hex;
+    n/=16;
+}
+
+cout<<hex;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 1A</p>
+
+<h2>15. Octal to Decimal</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main(){
+int n=17, dec=0, i=0;
+
+```
+while(n>0){
+    int d=n%10;
+    dec+=d*pow(8,i);
+    n/=10;
+    i++;
+}
+
+cout<<dec;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 15</p>
+
+<h2>16. Decimal to Octal</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+int n=15, oct=0, i=1;
+
+```
+while(n>0){
+    oct+= (n%8)*i;
+    n/=8;
+    i*=10;
+}
+
+cout<<oct;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 17</p>
+
+</body>
+</html>

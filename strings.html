@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>C++ String Programs</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f9fafc;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 30px;
+}
+
+pre {
+    background: #f4f6f8;
+    color: #2d3436;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dcdde1;
+    overflow-x: auto;
+}
+
+p {
+    background: #ffffff;
+    padding: 10px 15px;
+    border-left: 4px solid #3498db;
+    border-radius: 5px;
+    color: #2c3e50;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>C++ String Programs (1–10)</h1>
+
+<h2>1. Check Anagram</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+string a="listen", b="silent";
+sort(a.begin(), a.end());
+sort(b.begin(), b.end());
+
+```
+if(a==b) cout<<"Anagram";
+else cout<<"Not Anagram";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Anagram</p>
+
+<h2>2. Swap Pair of Characters</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="abcd";
+for(int i=0;i<s.length();i+=2){
+if(i+1<s.length())
+swap(s[i],s[i+1]);
+}
+cout<<s;
+} </code></pre>
+
+<p><b>Output:</b> badc</p>
+
+<h2>3. String contains only digits</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="12345";
+bool flag=true;
+
+```
+for(char c:s){
+    if(!isdigit(c)){
+        flag=false;
+        break;
+    }
+}
+
+cout<<(flag?"Only digits":"Not only digits");
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Only digits</p>
+
+<h2>4. Deep Copy String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string a="Hello";
+string b=a; // deep copy
+cout<<b;
+} </code></pre>
+
+<p><b>Output:</b> Hello</p>
+
+<h2>5. Remove all occurrences of a character</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="banana";
+char ch='a';
+
+```
+string result="";
+for(char c:s){
+    if(c!=ch) result+=c;
+}
+cout<<result;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> bnn</p>
+
+<h2>6. Add Characters to a String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="Hello";
+s.push_back('!');
+cout<<s;
+} </code></pre>
+
+<p><b>Output:</b> Hello!</p>
+
+<h2>7. Check Palindrome</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="madam", rev="";
+for(int i=s.length()-1;i>=0;i--)
+rev+=s[i];
+
+```
+if(s==rev) cout<<"Palindrome";
+else cout<<"Not Palindrome";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Palindrome</p>
+
+<h2>8. Convert Enum to String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+enum Color {RED, GREEN, BLUE};
+
+int main(){
+Color c=GREEN;
+string str;
+
+```
+switch(c){
+    case RED: str="RED"; break;
+    case GREEN: str="GREEN"; break;
+    case BLUE: str="BLUE"; break;
+}
+
+cout<<str;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> GREEN</p>
+
+<h2>9. Count Words in String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="Hello world from C++";
+int count=1;
+
+```
+for(char c:s)
+    if(c==' ') count++;
+
+cout<<"Words: "<<count;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Words: 4</p>
+
+<h2>10. Count Characters</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="Hello";
+cout<<"Characters: "<<s.length();
+} </code></pre>
+
+<p><b>Output:</b> Characters: 5</p>
+
+</body>
+</html>
+<h2>11. Count Punctuation Characters</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="Hello, world!";
+int count=0;
+
+```
+for(char c:s){
+    if(ispunct(c))
+        count++;
+}
+
+cout<<"Punctuation: "<<count;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Punctuation: 2</p>
+
+<h2>12. Count Vowels and Consonants</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="hello";
+int v=0,c=0;
+
+```
+for(char ch:s){
+    if(isalpha(ch)){
+        ch=tolower(ch);
+        if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u')
+            v++;
+        else
+            c++;
+    }
+}
+
+cout<<"Vowels: "<<v<<" Consonants: "<<c;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Vowels: 2 Consonants: 3</p>
+
+<h2>13. Check Palindrome (Again)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+bool isPalindrome(string s){
+int i=0,j=s.length()-1;
+while(i<j){
+if(s[i]!=s[j]) return false;
+i++; j--;
+}
+return true;
+}
+
+int main(){
+cout<<(isPalindrome("level")?"Palindrome":"Not");
+} </code></pre>
+
+<p><b>Output:</b> Palindrome</p>
+
+<h2>14. Check Rotation of String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string a="abcde", b="cdeab";
+
+```
+if((a+a).find(b)!=string::npos)
+    cout<<"Rotation";
+else
+    cout<<"Not Rotation";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Rotation</p>
+
+<h2>15. Divide String into N Equal Parts</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="abcdefgh";
+int n=4;
+
+```
+int len=s.length()/n;
+
+for(int i=0;i<s.length();i+=len){
+    cout<<s.substr(i,len)<<" ";
+}
+```
+
+} </code></pre>
+
+<p><b>Output:</b> ab cd ef gh</p>
+
+<h2>16. All Subsets of a String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="abc";
+int n=s.length();
+
+```
+for(int i=0;i&lt;(1&lt;&lt;n);i++){
+    for(int j=0;j&lt;n;j++){
+        if(i & (1&lt;&lt;j))
+            cout<<s[j];
+    }
+    cout<<" ";
+}
+```
+
+} </code></pre>
+
+<p><b>Output:</b>  a b ab c ac bc abc</p>
+
+<h2>17. All Permutations of a String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main(){
+string s="abc";
+
+```
+sort(s.begin(), s.end());
+do{
+    cout<<s<<" ";
+}while(next_permutation(s.begin(), s.end()));
+```
+
+} </code></pre>
+
+<p><b>Output:</b> abc acb bac bca cab cba</p>
+
+<h2>18. Max and Min Occurring Character</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="aabbbcc";
+int freq[256]={0};
+
+```
+for(char c:s)
+    freq[c]++;
+
+char maxChar, minChar;
+int max=0,min=1000;
+
+for(int i=0;i&lt;256;i++){
+    if(freq[i]&gt;0){
+        if(freq[i]&gt;max){
+            max=freq[i];
+            maxChar=i;
+        }
+        if(freq[i]&lt;min){
+            min=freq[i];
+            minChar=i;
+        }
+    }
+}
+
+cout<<"Max: "<<maxChar<<" Min: "<<minChar;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Max: b Min: a</p>
+
+<h2>19. Reverse String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="hello";
+reverse(s.begin(), s.end());
+cout<<s;
+} </code></pre>
+
+<p><b>Output:</b> olleh</p>
+
+<h2>20. Duplicate Characters</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="programming";
+int freq[256]={0};
+
+```
+for(char c:s)
+    freq[c]++;
+
+for(int i=0;i&lt;256;i++){
+    if(freq[i]&gt;1)
+        cout<<(char)i<<" ";
+}
+```
+
+} </code></pre>
+
+<p><b>Output:</b> r g m</p>
+<h2>21. Duplicate Words in a String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;map&gt;
+using namespace std;
+
+int main(){
+string s="this is is a test test";
+stringstream ss(s);
+map<string,int> freq;
+string word;
+
+```
+while(ss&gt;&gt;word)
+    freq[word]++;
+
+for(auto x:freq)
+    if(x.second&gt;1)
+        cout&lt;&lt;x.first&lt;&lt;" ";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> is test</p>
+
+<h2>22. Frequency of Characters</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="hello";
+int freq[256]={0};
+
+```
+for(char c:s)
+    freq[c]++;
+
+for(int i=0;i&lt;256;i++){
+    if(freq[i]&gt;0)
+        cout&lt;&lt;(char)i&lt;&lt;":"&lt;&lt;freq[i]&lt;&lt;" ";
+}
+```
+
+} </code></pre>
+
+<p><b>Output:</b> h:1 e:1 l:2 o:1</p>
+
+<h2>23. Largest and Smallest Word</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main(){
+string s="C++ is powerful language";
+stringstream ss(s);
+string word,small,large;
+
+```
+ss&gt;&gt;word;
+small=large=word;
+
+while(ss&gt;&gt;word){
+    if(word.length()&lt;small.length()) small=word;
+    if(word.length()&gt;large.length()) large=word;
+}
+
+cout<<"Small: "&lt;&lt;small&lt;&lt;" Large: "&lt;&lt;large;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Small: is Large: powerful</p>
+
+<h2>24. Longest Repeating Sequence</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="aabbbcccc";
+int max=1,count=1;
+char res=s[0];
+
+```
+for(int i=1;i&lt;s.length();i++){
+    if(s[i]==s[i-1]){
+        count++;
+        if(count&gt;max){
+            max=count;
+            res=s[i];
+        }
+    }else count=1;
+}
+
+cout<<"Char: "&lt;&lt;res&lt;&lt;" Length: "&lt;&lt;max;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Char: c Length: 4</p>
+
+<h2>25. Most Repeated Word (Text)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main(){
+string s="apple banana apple orange apple banana";
+map<string,int> freq;
+stringstream ss(s);
+string word;
+
+```
+while(ss&gt;&gt;word)
+    freq[word]++;
+
+int max=0;
+string res;
+
+for(auto x:freq){
+    if(x.second&gt;max){
+        max=x.second;
+        res=x.first;
+    }
+}
+
+cout<<res;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> apple</p>
+
+<h2>26. Count Words in Text</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main(){
+string s="this is a sample text";
+stringstream ss(s);
+string word;
+int count=0;
+
+```
+while(ss&gt;&gt;word)
+    count++;
+
+cout<<count;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 5</p>
+
+<h2>27. Get Character from String</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="hello";
+cout<<s[1];
+} </code></pre>
+
+<p><b>Output:</b> e</p>
+
+<h2>28. Insert String into Another</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s1="HelloWorld";
+string s2=" ";
+s1.insert(5,s2);
+cout<<s1;
+} </code></pre>
+
+<p><b>Output:</b> Hello World</p>
+
+<h2>29. Print Each Word in New Line</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main(){
+string s="C++ is awesome";
+stringstream ss(s);
+string word;
+
+```
+while(ss&gt;&gt;word)
+    cout&lt;&lt;word&lt;&lt;endl;
+```
+
+} </code></pre>
+
+<p><b>Output:</b><br>
+C++<br>
+is<br>
+awesome
+</p>
+
+<h2>30. Print Even Length Words</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main(){
+string s="This is a test code";
+stringstream ss(s);
+string word;
+
+```
+while(ss&gt;&gt;word){
+    if(word.length()%2==0)
+        cout&lt;&lt;word&lt;&lt;" ";
+}
+```
+
+} </code></pre>
+
+<p><b>Output:</b> This is test code</p>
+<h2>31. Smallest and Largest Palindrome Word</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+bool isPal(string s){
+string r=s;
+reverse(r.begin(), r.end());
+return s==r;
+}
+
+int main(){
+string s="madam level noon test";
+stringstream ss(s);
+string word,small="",large="";
+
+```
+while(ss>>word){
+    if(isPal(word)){
+        if(small=="" || word.length()<small.length())
+            small=word;
+        if(word.length()>large.length())
+            large=word;
+    }
+}
+
+cout<<"Small: "<<small<<" Large: "<<large;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Small: noon Large: madam</p>
+
+<h2>32. Remove All White Spaces</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="Hello World";
+string res="";
+
+```
+for(char c:s)
+    if(c!=' ')
+        res+=c;
+
+cout<<res;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> HelloWorld</p>
+
+<h2>33. Toggle Case</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="HeLLo";
+
+```
+for(char &c:s){
+    if(islower(c)) c=toupper(c);
+    else c=tolower(c);
+}
+
+cout<<s;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> hEllO</p>
+
+<h2>34. Replace Spaces with Character</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="Hello World";
+char ch='-';
+
+```
+for(char &c:s)
+    if(c==' ')
+        c=ch;
+
+cout<<s;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Hello-World</p>
+
+<h2>35. Separate Characters</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="ABC";
+
+```
+for(char c:s)
+    cout<<c<<" ";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> A B C</p>
+
+<h2>36. Split into Substrings</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main(){
+string s="one,two,three";
+stringstream ss(s);
+string word;
+
+```
+while(getline(ss,word,','))
+    cout<<word<<" ";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> one two three</p>
+
+<h2>37. Swap Two Strings (Without Temp)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string a="Hello", b="World";
+
+```
+a=a+b;
+b=a.substr(0,a.length()-b.length());
+a=a.substr(b.length());
+
+cout<<"a="<<a<<" b="<<b;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> a=World b=Hello</p>
+
+<h2>38. Check if First String Contains Second</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string a="Hello World", b="World";
+
+```
+if(a.find(b)!=string::npos)
+    cout<<"Yes";
+else
+    cout<<"No";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Yes</p>
+
+<h2>39. Reverse String Word by Word</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main(){
+string s="Hello World";
+stringstream ss(s);
+string word, res="";
+
+```
+while(ss>>word){
+    reverse(word.begin(),word.end());
+    res+=word+" ";
+}
+
+cout<<res;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> olleH dlroW</p>
+
+<h2>40. Check Same Characters (Anagram Again)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main(){
+string a="listen", b="silent";
+
+```
+sort(a.begin(),a.end());
+sort(b.begin(),b.end());
+
+cout<<(a==b?"Same":"Different");
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Same</p>
+<h2>41. First Non-Repeated Character</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+string s="programming";
+int freq[256]={0};
+
+```
+for(char c:s) freq[c]++;
+
+for(char c:s){
+    if(freq[c]==1){
+        cout<<c;
+        break;
+    }
+}
+```
+
+} </code></pre>
+
+<p><b>Output:</b> p</p>
+
+<h2>42. Count Words (Method)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int countWords(string s){
+int count=1;
+for(char c:s)
+if(c==' ') count++;
+return count;
+}
+
+int main(){
+cout<<countWords("Hello world C++");
+} </code></pre>
+
+<p><b>Output:</b> 3</p>
+
+<h2>43. Count Vowels (Method)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+int countVowels(string s){
+int count=0;
+for(char c:s){
+c=tolower(c);
+if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u')
+count++;
+}
+return count;
+}
+
+int main(){
+cout<<countVowels("education");
+} </code></pre>
+
+<p><b>Output:</b> 5</p>
+
+<h2>44. Sort Names Alphabetically</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main(){
+string names[]={"John","Alice","Bob"};
+int n=3;
+
+```
+sort(names,names+n);
+
+for(int i=0;i<n;i++)
+    cout<<names[i]<<" ";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> Alice Bob John</p>
+
+<h2>45. Count Words (Again)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main(){
+string s="C++ is powerful";
+stringstream ss(s);
+string word;
+int count=0;
+
+```
+while(ss>>word) count++;
+
+cout<<count;
+```
+
+} </code></pre>
+
+<p><b>Output:</b> 3</p>
+
+<h2>46. Future Investment Value</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+double futureValue(double amount,double rate,int years){
+return amount*pow(1+rate/100,years);
+}
+
+int main(){
+cout<<futureValue(1000,10,2);
+} </code></pre>
+
+<p><b>Output:</b> 1210</p>
+
+<h2>47. Print Characters Between Two Characters</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+void printRange(char a,char b){
+for(char c=a;c<=b;c++)
+cout<<c<<" ";
+}
+
+int main(){
+printRange('A','P');
+} </code></pre>
+
+<p><b>Output:</b> A B C D E F G H I J K L M N O P</p>
+
+<h2>48. Valid Password Check</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+bool valid(string s){
+if(s.length()<6) return false;
+
+```
+bool hasDigit=false;
+for(char c:s){
+    if(isdigit(c)) hasDigit=true;
+}
+return hasDigit;
+```
+
+}
+
+int main(){
+cout<<(valid("abc123")?"Valid":"Invalid");
+} </code></pre>
+
+<p><b>Output:</b> Valid</p>
+
+<h2>49. Current Date and Time</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;ctime&gt;
+using namespace std;
+
+int main(){
+time_t now=time(0);
+cout<<ctime(&now);
+} </code></pre>
+
+<p><b>Output:</b> (Current system date & time)</p>
+
+<h2>50. Middle Value Among Three</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+bool isMiddle(int a,int b,int c){
+return (b>a && b<c) || (b<a && b>c);
+}
+
+int main(){
+cout<<(isMiddle(1,2,3)?"True":"False");
+} </code></pre>
+
+<p><b>Output:</b> True</p>

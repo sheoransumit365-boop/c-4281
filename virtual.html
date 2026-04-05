@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Virtual Functions (Abstract Classes)</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f9fafc;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 30px;
+}
+
+pre {
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dcdde1;
+}
+
+p {
+    background: #ffffff;
+    padding: 10px;
+    border-left: 4px solid #3498db;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Virtual Functions / Abstract Classes (C++)</h1>
+
+<h2>1. Animal → Lion & Tiger (sound)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Animal{
+public:
+virtual void sound()=0;
+};
+
+class Lion: public Animal{
+public:
+void sound(){ cout<<"Roar"; }
+};
+
+class Tiger: public Animal{
+public:
+void sound(){ cout<<"Growl"; }
+};
+
+int main(){
+Animal* a = new Lion();
+a->sound();
+} </code></pre>
+
+<p><b>Output:</b> Roar</p>
+
+<h2>2. Animal (Repeat)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Animal{
+public:
+virtual void sound()=0;
+};
+
+class Lion: public Animal{
+public:
+void sound(){ cout<<"Roar"; }
+};
+
+int main(){
+Animal* a=new Lion();
+a->sound();
+} </code></pre>
+
+<p><b>Output:</b> Roar</p>
+
+<h2>3. Shape → Circle & Triangle</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Shape{
+public:
+virtual void area()=0;
+virtual void perimeter()=0;
+};
+
+class Circle: public Shape{
+public:
+void area(){ cout<<3.14*3*3<<endl; }
+void perimeter(){ cout<<2*3.14*3; }
+};
+
+int main(){
+Circle c;
+c.area();
+c.perimeter();
+} </code></pre>
+
+<p><b>Output:</b><br>28.26<br>18.84</p>
+
+<h2>4. BankAccount</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class BankAccount{
+public:
+virtual void deposit()=0;
+virtual void withdraw()=0;
+};
+
+class Savings: public BankAccount{
+public:
+void deposit(){ cout<<"Savings Deposit"<<endl; }
+void withdraw(){ cout<<"Savings Withdraw"; }
+};
+
+int main(){
+Savings s;
+s.deposit();
+s.withdraw();
+} </code></pre>
+
+<p><b>Output:</b><br>Savings Deposit<br>Savings Withdraw</p>
+
+<h2>5. Animal eat & sleep</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Animal{
+public:
+virtual void eat()=0;
+virtual void sleep()=0;
+};
+
+class Lion: public Animal{
+public:
+void eat(){ cout<<"Lion eats meat"<<endl; }
+void sleep(){ cout<<"Lion sleeps"; }
+};
+
+int main(){
+Lion l;
+l.eat();
+l.sleep();
+} </code></pre>
+
+<p><b>Output:</b><br>Lion eats meat<br>Lion sleeps</p>
+
+<h2>6. Employee (Manager & Programmer)</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Employee{
+public:
+virtual void salary()=0;
+};
+
+class Manager: public Employee{
+public:
+void salary(){ cout<<"Manager Salary"; }
+};
+
+int main(){
+Manager m;
+m.salary();
+} </code></pre>
+
+<p><b>Output:</b> Manager Salary</p>
+
+<h2>7. Shape3D</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Shape3D{
+public:
+virtual void volume()=0;
+};
+
+class Cube: public Shape3D{
+public:
+void volume(){ cout<<3*3*3; }
+};
+
+int main(){
+Cube c;
+c.volume();
+} </code></pre>
+
+<p><b>Output:</b> 27</p>
+
+<h2>8. Vehicle</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle{
+public:
+virtual void start()=0;
+};
+
+class Car: public Vehicle{
+public:
+void start(){ cout<<"Car started"; }
+};
+
+int main(){
+Car c;
+c.start();
+} </code></pre>
+
+<p><b>Output:</b> Car started</p>
+
+<h2>9. Person</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Person{
+public:
+virtual void eat()=0;
+};
+
+class Athlete: public Person{
+public:
+void eat(){ cout<<"Healthy food"; }
+};
+
+int main(){
+Athlete a;
+a.eat();
+} </code></pre>
+
+<p><b>Output:</b> Healthy food</p>
+
+<h2>10. Instrument</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Instrument{
+public:
+virtual void play()=0;
+};
+
+class Violin: public Instrument{
+public:
+void play(){ cout<<"Violin playing"; }
+};
+
+int main(){
+Violin v;
+v.play();
+} </code></pre>
+
+<p><b>Output:</b> Violin playing</p>
+
+<h2>11. Shape2D</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Shape2D{
+public:
+virtual void draw()=0;
+};
+
+class Rectangle: public Shape2D{
+public:
+void draw(){ cout<<"Drawing rectangle"; }
+};
+
+int main(){
+Rectangle r;
+r.draw();
+} </code></pre>
+
+<p><b>Output:</b> Drawing rectangle</p>
+
+<h2>12. GeometricShape</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Shape{
+public:
+virtual void area()=0;
+};
+
+class Square: public Shape{
+public:
+void area(){ cout<<4*4; }
+};
+
+int main(){
+Square s;
+s.area();
+} </code></pre>
+
+<p><b>Output:</b> 16</p>
+
+<h2>13. Bird</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Bird{
+public:
+virtual void fly()=0;
+};
+
+class Eagle: public Bird{
+public:
+void fly(){ cout<<"Eagle flies high"; }
+};
+
+int main(){
+Eagle e;
+e.fly();
+} </code></pre>
+
+<p><b>Output:</b> Eagle flies high</p>
+
+</body>
+</html>

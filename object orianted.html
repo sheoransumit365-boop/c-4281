@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Object Oriented Programming</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f9fafc;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 30px;
+}
+
+pre {
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dcdde1;
+}
+
+p {
+    background: #ffffff;
+    padding: 10px;
+    border-left: 4px solid #3498db;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Object Oriented Programming (C++)</h1>
+
+<h2>1. Class Person</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Person {
+public:
+string name;
+int age;
+
+```
+Person(string n,int a){
+    name=n;
+    age=a;
+}
+
+void display(){
+    cout<<name<<" "<<age<<endl;
+}
+```
+
+};
+
+int main(){
+Person p1("Nitin",20), p2("Rahul",22);
+p1.display();
+p2.display();
+} </code></pre>
+
+<p><b>Output:</b><br>Nitin 20<br>Rahul 22</p>
+
+<h2>2. Dog Class</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Dog{
+string name,breed;
+public:
+Dog(string n,string b){ name=n; breed=b; }
+
+```
+void setName(string n){ name=n; }
+void setBreed(string b){ breed=b; }
+
+void display(){
+    cout<<name<<" "<<breed<<endl;
+}
+```
+
+};
+
+int main(){
+Dog d("Tom","Pug");
+d.setName("Rocky");
+d.display();
+} </code></pre>
+
+<p><b>Output:</b> Rocky Pug</p>
+
+<h2>3. Rectangle</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Rectangle{
+public:
+int w,h;
+Rectangle(int w,int h){ this->w=w; this->h=h; }
+
+```
+void calc(){
+    cout<<"Area: "<<w*h<<endl;
+    cout<<"Perimeter: "<<2*(w+h);
+}
+```
+
+};
+
+int main(){
+Rectangle r(5,4);
+r.calc();
+} </code></pre>
+
+<p><b>Output:</b><br>Area: 20<br>Perimeter: 18</p>
+
+<h2>4. Circle</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Circle{
+public:
+float r;
+Circle(float r){ this->r=r; }
+
+```
+void calc(){
+    cout<<"Area: "<<3.14*r*r<<endl;
+    cout<<"Circumference: "<<2*3.14*r;
+}
+```
+
+};
+
+int main(){
+Circle c(3);
+c.calc();
+} </code></pre>
+
+<p><b>Output:</b><br>Area: 28.26<br>Circumference: 18.84</p>
+
+<h2>5. Book Collection</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class Book{
+public:
+string title;
+Book(string t){ title=t; }
+};
+
+int main(){
+vector<Book> lib;
+lib.push_back(Book("C++"));
+lib.push_back(Book("Java"));
+
+```
+for(auto b:lib)
+    cout<<b.title<<" ";
+```
+
+} </code></pre>
+
+<p><b>Output:</b> C++ Java</p>
+
+<h2>6. Employee Salary</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Employee{
+public:
+string name;
+int salary;
+
+```
+Employee(string n,int s){ name=n; salary=s; }
+
+void update(int inc){ salary+=inc; }
+
+void show(){ cout<<name<<" "<<salary; }
+```
+
+};
+
+int main(){
+Employee e("Nitin",50000);
+e.update(5000);
+e.show();
+} </code></pre>
+
+<p><b>Output:</b> Nitin 55000</p>
+
+<h2>7. Bank & Account</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Account{
+public:
+int balance=0;
+
+```
+void deposit(int amt){ balance+=amt; }
+void withdraw(int amt){ balance-=amt; }
+```
+
+};
+
+int main(){
+Account a;
+a.deposit(1000);
+a.withdraw(200);
+cout<<a.balance;
+} </code></pre>
+
+<p><b>Output:</b> 800</p>
+
+<h2>8. Traffic Light</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class TrafficLight{
+public:
+string color;
+
+```
+TrafficLight(string c){ color=c; }
+
+void change(string c){ color=c; }
+
+void check(){
+    if(color=="Red") cout<<"Stop";
+    else cout<<"Go";
+}
+```
+
+};
+
+int main(){
+TrafficLight t("Red");
+t.check();
+} </code></pre>
+
+<p><b>Output:</b> Stop</p>
+
+<h2>9. Employee Service Years</h2>
+<pre><code>
+#include &lt;iostream&gt;
+using namespace std;
+
+class Employee{
+public:
+int hireYear;
+
+```
+Employee(int y){ hireYear=y; }
+
+void service(){
+    cout<<"Years: "<<2026-hireYear;
+}
+```
+
+};
+
+int main(){
+Employee e(2020);
+e.service();
+} </code></pre>
+
+<p><b>Output:</b> Years: 6</p>
+
+<h2>10. Student Courses</h2>
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class Student{
+public:
+vector<string> courses;
+
+```
+void add(string c){ courses.push_back(c); }
+
+void show(){
+    for(string c:courses)
+        cout<<c<<" ";
+}
+```
+
+};
+
+int main(){
+Student s;
+s.add("Math");
+s.add("C++");
+s.show();
+} </code></pre>
+
+<p><b>Output:</b> Math C++</p>
+
+</body>
+</html>
